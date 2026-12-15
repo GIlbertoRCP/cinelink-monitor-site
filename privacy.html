@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — CineLink Monitor</title>
+  <style>
+    :root {
+      --bg: #141516;
+      --surface: #1B1D20;
+      --text: #F2F2F0;
+      --muted: #A6ABB2;
+      --accent: #1FD17A;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 32px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+    h1 { margin: 8px 0 4px; font-size: 28px; }
+    .meta { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+    h2 { margin-top: 26px; font-size: 18px; color: var(--text); }
+    p, li { color: #D4D7DC; font-size: 15px; }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 28px 0; }
+    footer { color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div style="margin-bottom:18px"><a href="./" style="color:#1FD17A;text-decoration:none;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;">&larr; CineLink Monitor</a></div>
+    <div class="eyebrow">CineLink Monitor · Privacy Policy</div>
+    <h1>Privacy Policy</h1>
+    <div class="meta">Effective Date: December 15, 2026 &nbsp;·&nbsp; Package: <code>com.cinelink.monitor</code></div>
+
+    <h2>1. Overview</h2>
+    <p>
+      CineLink Monitor is a local, offline external camera monitor application for Android.
+      We respect your privacy and do <strong>not</strong> collect, store, sell, or transmit any personal data,
+      camera video, audio, LUT files, or usage telemetry.
+    </p>
+
+    <h2>2. Permissions Used</h2>
+    <ul>
+      <li>
+        <strong>Camera (<code>android.permission.CAMERA</code>):</strong>
+        Android 9 and later require the <code>CAMERA</code> permission before Android's
+        <code>UsbManager</code> will grant access to external USB Video Class (UVC) cameras and
+        HDMI-to-USB capture cards. CineLink Monitor uses this permission <strong>solely</strong> to
+        unlock USB video access for externally connected cameras. Video frames are decoded and
+        rendered strictly in device memory and are never recorded, stored, or transmitted off your device.
+      </li>
+    </ul>
+
+    <h2>3. Local Storage &amp; Files</h2>
+    <ul>
+      <li><strong>User Preferences:</strong> Monitoring settings (focus peaking, zebras, framing guides, LUT selection, flip/desqueeze) are stored locally on your device.</li>
+      <li><strong>Custom 3D LUT Files (<code>.cube</code>):</strong> When you select a <code>.cube</code> file using the Android system file picker (Storage Access Framework), the app reads that file locally in memory to render your preview. No other files are accessed.</li>
+    </ul>
+
+    <h2>4. Third-Party Services &amp; Analytics</h2>
+    <p>
+      CineLink Monitor contains no advertisements, no third-party analytics SDKs, no crash-reporting trackers,
+      and does not declare the Android internet permission (<code>android.permission.INTERNET</code>).
+    </p>
+
+    <h2>5. Open-Source Components</h2>
+    <ul>
+      <li><strong>libusb</strong> — GNU Lesser General Public License v2.1 (dynamically linked)</li>
+      <li><strong>libuvc</strong> — BSD 3-Clause License</li>
+      <li><strong>AndroidX, Jetpack Compose &amp; Kotlin</strong> — Apache License 2.0</li>
+    </ul>
+
+    <h2>6. Children's Privacy</h2>
+    <p>CineLink Monitor does not knowingly collect any personal information from anyone, including children under 13.</p>
+
+    <h2>7. Contact</h2>
+    <p>If you have any questions about this Privacy Policy, please contact: <a href="mailto:gilbertorcp712@gmail.com" style="color:#1FD17A;text-decoration:none;">gilbertorcp712@gmail.com</a></p>
+
+    <hr />
+    <footer>
+      CineLink Monitor is an independent third-party application and is not affiliated with, endorsed by, or sponsored by FUJIFILM Corporation.
+    </footer>
+  </main>
+</body>
+</html>

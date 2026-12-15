@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CineLink Monitor — USB-C Field Monitor for Android</title>
+  <meta name="description" content="Low-latency USB-C external camera monitor for Android phones and tablets. Built for Fujifilm X/GFX UVC cameras &amp; HDMI capture cards with 3D LUTs, focus peaking, false color, zebras, and live scopes." />
+  <style>
+    :root {
+      --bg: #141516;
+      --surface: #1B1D20;
+      --text: #F2F2F0;
+      --muted: #9A9FA6;
+      --accent: #1FD17A;
+      --border: rgba(255, 255, 255, 0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-name {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .brand-name span {
+      font-weight: 300;
+      color: var(--muted);
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      margin-left: 20px;
+    }
+    nav a:hover { color: var(--accent); }
+    .hero {
+      padding: 56px 0 40px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 12px 0 16px;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.5px;
+    }
+    .lead {
+      max-width: 620px;
+      color: #C9CBCE;
+      font-size: 18px;
+      margin: 0 0 28px;
+    }
+    .ire-bar {
+      display: flex;
+      max-width: 320px;
+      height: 7px;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .ire-bar span { flex: 1; }
+    .ire-labels {
+      display: flex;
+      max-width: 320px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      color: #6B6F75;
+    }
+    .ire-labels span { flex: 1; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .section-title {
+      margin: 48px 0 14px;
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .compat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      color: #C9CBCE;
+      font-size: 14px;
+    }
+    .compat ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+    }
+    .compat li { margin-bottom: 6px; }
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <svg width="36" height="36" viewBox="0 0 108 108" fill="none">
+          <rect width="108" height="108" rx="18" fill="#1B1D20" />
+          <g stroke-linecap="square" stroke-linejoin="miter">
+            <path d="M26,42 V28 H40 M68,28 H82 V42 M26,66 V80 H40 M68,80 H82 V66" stroke="#F2F2F0" stroke-width="5"/>
+            <circle cx="54" cy="54" r="13" stroke="#1FD17A" stroke-width="4"/>
+            <path d="M54,32 V41 M54,67 V76 M32,54 H41 M67,54 H76" stroke="#1FD17A" stroke-width="4" stroke-linecap="butt"/>
+          </g>
+          <circle cx="54" cy="54" r="3.8" fill="#1FD17A"/>
+        </svg>
+        <div class="brand-name">CINELINK <span>MONITOR</span></div>
+      </a>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#compatibility">Compatibility</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Android USB-C External Field Monitor</div>
+      <h1>A USB-C field monitor for your camera, on the Android phone or tablet you already own.</h1>
+      <p class="lead">
+        Built with a native C++20 &amp; OpenGL ES 3.0 pipeline for ultra-low latency, minimal battery draw,
+        and cinema-grade exposure and focus tools — 100% offline with zero ads or tracking.
+      </p>
+      <div class="ire-bar">
+        <span style="background:#52008C"></span>
+        <span style="background:#0D26D9"></span>
+        <span style="background:#0DA6E6"></span>
+        <span style="background:#26C738"></span>
+        <span style="background:#F28CB8"></span>
+        <span style="background:#FAD91F"></span>
+        <span style="background:#FF730D"></span>
+        <span style="background:#FA1414"></span>
+      </div>
+      <div class="ire-labels">
+        <span>0</span><span>10</span><span>20</span><span>41</span><span>55</span><span>80</span><span>92</span><span>98+</span>
+      </div>
+    </section>
+
+    <div id="features" class="section-title">Monitoring Tools</div>
+    <div class="grid">
+      <div class="card">
+        <h3>3D LUTs (.cube)</h3>
+        <p>Hardware trilinear GL_TEXTURE_3D LUT support. Load custom .cube files or use built-in F-Log &amp; F-Log2 to Rec.709 preview presets with intensity and bypass controls.</p>
+      </div>
+      <div class="card">
+        <h3>Focus Peaking</h3>
+        <p>Real-time GPU Sobel edge detection with adjustable sensitivity and four high-contrast highlight colors (Red, Yellow, Cyan, White).</p>
+      </div>
+      <div class="card">
+        <h3>False Color &amp; Zebras</h3>
+        <p>Cinema IRE False Color map with on-screen legend plus customizable animated Zebras (70%, 85%, 95%, 100% IRE).</p>
+      </div>
+      <div class="card">
+        <h3>Live Scopes</h3>
+        <p>Real-time Luma and RGB Histogram with thermal-aware throttling to protect battery and endurance on long shoots.</p>
+      </div>
+      <div class="card">
+        <h3>Framing &amp; Rigging</h3>
+        <p>Aspect mattes (2.39:1, 1.85:1, 16:9, 4:3, 9:16), Rule of Thirds, Crosshair, 90%/80% Safe Areas, Anamorphic Desqueeze (1.33x–2.0x), H/V Flip, and Pinch-to-Zoom.</p>
+      </div>
+      <div class="card">
+        <h3>100% Offline &amp; Reliable</h3>
+        <p>Zero internet permission, zero ads, automatic hot-plug cable recovery, and a built-in 1080p60 broadcast test pattern.</p>
+      </div>
+    </div>
+
+    <div id="compatibility" class="section-title">Camera &amp; Hardware Compatibility</div>
+    <div class="compat">
+      <ul>
+        <li><strong>Direct USB-C (Single Cable):</strong> Fujifilm X-Series &amp; GFX cameras with native USB Webcam (UVC) mode (e.g., X-T5, X-S20, X-H2, X-H2S, X100VI).</li>
+        <li><strong>HDMI-to-USB-C Capture Cards:</strong> Works with any camera outputting clean HDMI through a standard UVC capture card.</li>
+        <li><strong>Android Requirements:</strong> Android 11 (API 30) or newer with USB Host (OTG) support and OpenGL ES 3.0.</li>
+      </ul>
+    </div>
+
+    <footer>
+      <div>
+        CineLink Monitor is an independent third-party app and is not affiliated with or endorsed by FUJIFILM Corporation.
+      </div>
+      <div>
+        <a href="./privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="mailto:gilbertorcp712@gmail.com">Support</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
